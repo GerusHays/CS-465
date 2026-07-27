@@ -5,6 +5,8 @@ var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 var hbs = require('hbs');
 
+require('./app_server/models/db');
+
 // changed to the app server path
 var indexRouter = require('./app_server/routes/index');
 var usersRouter = require('./routes/users');

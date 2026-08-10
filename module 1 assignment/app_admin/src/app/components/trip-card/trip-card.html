@@ -1,0 +1,27 @@
+<article class="trip-card">
+  <img
+    [src]="'http://localhost:3000/images/' + trip.image"
+    [alt]="trip.name"
+    onerror="this.style.display='none'">
+
+  <div class="card-body">
+    <div class="title-row">
+      <h2>{{ trip.name }}</h2>
+      <span>{{ trip.code }}</span>
+    </div>
+
+    <dl>
+      <div><dt>Resort</dt><dd>{{ trip.resort }}</dd></div>
+      <div><dt>Length</dt><dd>{{ trip.length }}</dd></div>
+      <div><dt>Start</dt><dd>{{ trip.start | date:'mediumDate' }}</dd></div>
+      <div><dt>Per person</dt><dd>{{ trip.perPerson | currency:'USD' }}</dd></div>
+    </dl>
+
+    <p class="description">{{ trip.description }}</p>
+
+    <div class="actions">
+      <a [routerLink]="['/edit-trip', trip.code]">Edit</a>
+      <button type="button" (click)="requestDelete()">Delete</button>
+    </div>
+  </div>
+</article>

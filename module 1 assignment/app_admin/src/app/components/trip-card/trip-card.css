@@ -1,0 +1,90 @@
+.trip-card {
+  background: #fff;
+  border: 1px solid #d9e0e3;
+  border-radius: 8px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+img {
+  height: 185px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1rem;
+}
+
+.title-row {
+  align-items: flex-start;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: space-between;
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.title-row span {
+  background: #e7f2f5;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+}
+
+dl {
+  margin: 1rem 0;
+}
+
+dl div {
+  display: grid;
+  grid-template-columns: 95px 1fr;
+  margin-bottom: 0.35rem;
+}
+
+dt {
+  font-weight: 700;
+}
+
+dd {
+  margin: 0;
+}
+
+.description {
+  flex: 1;
+  line-height: 1.45;
+}
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.actions a,
+.actions button {
+  border: 1px solid #143642;
+  border-radius: 4px;
+  cursor: pointer;
+  font: inherit;
+  padding: 0.5rem 0.85rem;
+  text-decoration: none;
+}
+
+.actions a {
+  background: #143642;
+  color: #fff;
+}
+
+.actions button {
+  background: #fff;
+  color: #8a1c1c;
+}

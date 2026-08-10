@@ -1,0 +1,43 @@
+.site-header {
+  background: #143642;
+  color: #fff;
+  padding: 1rem 1.5rem;
+}
+
+.header-content {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin: 0 auto;
+  max-width: 1200px;
+}
+
+.brand,
+nav a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.brand {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+nav {
+  display: flex;
+  gap: 1rem;
+}
+
+nav a {
+  border-bottom: 2px solid transparent;
+  padding: 0.35rem 0;
+}
+
+nav a.active,
+nav a:hover {
+  border-bottom-color: #f6ae2d;
+}
+
+main {
+  min-height: calc(100vh - 68px);
+}

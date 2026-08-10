@@ -1,0 +1,24 @@
+<section class="page-shell">
+  <div class="page-heading">
+    <div>
+      <h1>Trip Administration</h1>
+      <p>View, add, edit, and delete Travlr Getaways trips.</p>
+    </div>
+    <a class="primary-button" routerLink="/add-trip">Add Trip</a>
+  </div>
+
+  <p class="status" *ngIf="loading">Loading trips...</p>
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <div class="trip-grid" *ngIf="!loading && trips.length > 0">
+    <app-trip-card
+      *ngFor="let trip of trips"
+      [trip]="trip"
+      (deleteRequested)="deleteTrip($event)">
+    </app-trip-card>
+  </div>
+
+  <p class="status" *ngIf="!loading && !errorMessage && trips.length === 0">
+    No trips are currently available.
+  </p>
+</section>

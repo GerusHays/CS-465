@@ -6,6 +6,7 @@ import {
 
 import { Trip } from '../../models/trip';
 import { TripDataService } from '../../services/trip-data';
+import { AuthenticationService } from '../../services/authentication';
 
 @Component({
   selector: 'app-trip-listing',
@@ -20,11 +21,16 @@ export class TripListing implements OnInit {
 
   constructor(
     private readonly tripDataService: TripDataService,
+    private readonly authenticationService: AuthenticationService,
     private readonly changeDetector: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
     this.loadTrips();
+  }
+
+  isLoggedIn(): boolean {
+    return this.authenticationService.isLoggedIn();
   }
 
   loadTrips(): void {

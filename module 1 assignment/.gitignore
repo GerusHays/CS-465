@@ -1,0 +1,4 @@
+.env
+node_modules/
+app_admin/node_modules/
+app_admin/.angular/

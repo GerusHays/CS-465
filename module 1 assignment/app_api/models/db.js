@@ -46,3 +46,4 @@ process.on('SIGTERM', async () => {
 connect();
 
 require('./travlr');
+require('./user');

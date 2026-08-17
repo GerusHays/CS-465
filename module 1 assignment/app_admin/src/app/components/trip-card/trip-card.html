@@ -19,7 +19,7 @@
 
     <p class="description">{{ trip.description }}</p>
 
-    <div class="actions">
+    <div class="actions" *ngIf="isLoggedIn()">
       <a [routerLink]="['/edit-trip', trip.code]">Edit</a>
       <button type="button" (click)="requestDelete()">Delete</button>
     </div>

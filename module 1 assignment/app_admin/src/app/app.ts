@@ -1,4 +1,7 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+
+import { AuthenticationService } from './services/authentication';
 
 @Component({
   selector: 'app-root',
@@ -6,4 +9,18 @@ import { Component } from '@angular/core';
   standalone: false,
   styleUrl: './app.css'
 })
-export class App {}
+export class App {
+  constructor(
+    private readonly authenticationService: AuthenticationService,
+    private readonly router: Router
+  ) {}
+
+  isLoggedIn(): boolean {
+    return this.authenticationService.isLoggedIn();
+  }
+
+  logout(): void {
+    this.authenticationService.logout();
+    this.router.navigate(['/trips']);
+  }
+}

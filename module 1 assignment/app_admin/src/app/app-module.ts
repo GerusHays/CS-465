@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule } from '@angular/forms';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
@@ -9,6 +9,8 @@ import { TripListing } from './components/trip-listing/trip-listing';
 import { TripCard } from './components/trip-card/trip-card';
 import { AddTrip } from './components/add-trip/add-trip';
 import { EditTrip } from './components/edit-trip/edit-trip';
+import { Login } from './components/login/login';
+import { jwtInterceptor } from './utils/jwt-interceptor';
 
 @NgModule({
   declarations: [
@@ -16,7 +18,8 @@ import { EditTrip } from './components/edit-trip/edit-trip';
     TripListing,
     TripCard,
     AddTrip,
-    EditTrip
+    EditTrip,
+    Login
   ],
   imports: [
     BrowserModule,
@@ -24,7 +27,7 @@ import { EditTrip } from './components/edit-trip/edit-trip';
     FormsModule,
   
   ],
-  providers: [provideHttpClient()],
+  providers: [provideHttpClient(withInterceptors([jwtInterceptor]))],
   bootstrap: [App]
 })
 export class AppModule {}

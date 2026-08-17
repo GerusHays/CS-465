@@ -4,7 +4,7 @@
       <h1>Trip Administration</h1>
       <p>View, add, edit, and delete Travlr Getaways trips.</p>
     </div>
-    <a class="primary-button" routerLink="/add-trip">Add Trip</a>
+    <a *ngIf="isLoggedIn()" class="primary-button" routerLink="/add-trip">Add Trip</a>
   </div>
 
   <p class="status" *ngIf="loading">Loading trips...</p>

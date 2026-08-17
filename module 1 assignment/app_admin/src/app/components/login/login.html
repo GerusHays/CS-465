@@ -1,0 +1,32 @@
+<section class="login-shell">
+  <div class="login-card">
+    <h1>Admin Login</h1>
+    <p>Sign in to add, edit, or delete trip information.</p>
+
+    <form (ngSubmit)="onLoginSubmit()">
+      <p class="error" *ngIf="formError">{{ formError }}</p>
+
+      <label for="email">Email Address</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        [(ngModel)]="email"
+        autocomplete="username"
+        required>
+
+      <label for="password">Password</label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        [(ngModel)]="password"
+        autocomplete="current-password"
+        required>
+
+      <button type="submit" [disabled]="submitting">
+        {{ submitting ? 'Signing In...' : 'Sign In' }}
+      </button>
+    </form>
+  </div>
+</section>
